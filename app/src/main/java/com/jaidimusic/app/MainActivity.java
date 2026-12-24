@@ -2644,7 +2644,7 @@ public class MainActivity extends AppCompatActivity {
             } catch (Throwable t) {
                 try {
                     res.put("ok", false);
-                    res.put("error", "Could not create folder.");
+                    res.put("error", \"Could not create folder.");
                 } catch (Throwable ignored) {}
             }
             return res.toString();
@@ -2784,7 +2784,7 @@ public class MainActivity extends AppCompatActivity {
                                     deleteRequestLauncher.launch(new IntentSenderRequest.Builder(pi.getIntentSender()).build());
                                 } catch (Throwable t) {
                                     showNativeToast("Storage permission needed to delete this song.");
-                                    evalJs("window.__jaidiOnBatchComplete && window.__jaidiOnBatchComplete('delete', false, "Could not delete song.");");
+                                    evalJs("window.__jaidiOnBatchComplete && window.__jaidiOnBatchComplete('delete', false, \"Could not delete song.\");");
                                 }
                             });
                             return;
@@ -2800,7 +2800,7 @@ public class MainActivity extends AppCompatActivity {
                                     );
                                 } catch (Throwable t) {
                                     showNativeToast("Storage permission needed to delete this song.");
-                                    evalJs("window.__jaidiOnBatchComplete && window.__jaidiOnBatchComplete('delete', false, "Could not delete song.");");
+                                    evalJs("window.__jaidiOnBatchComplete && window.__jaidiOnBatchComplete('delete', false, \"Could not delete song.\");");
                                 }
                             });
                             return;
@@ -2816,7 +2816,7 @@ public class MainActivity extends AppCompatActivity {
                         }
                     });
                     showNativeToast("Song deleted from device.");
-                    evalJs("window.__jaidiOnBatchComplete && window.__jaidiOnBatchComplete('delete', true, "Song deleted from device.");");
+                    evalJs("window.__jaidiOnBatchComplete && window.__jaidiOnBatchComplete('delete', true, "Song deleted from device.\");");
                     runMediaScan();
                 } else if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R && contentUri != null) {
                     final Uri targetUri = contentUri;
@@ -2831,12 +2831,12 @@ public class MainActivity extends AppCompatActivity {
                             deleteRequestLauncher.launch(new IntentSenderRequest.Builder(pi.getIntentSender()).build());
                         } catch (Throwable t) {
                             showNativeToast("Storage permission needed to delete this song.");
-                            evalJs("window.__jaidiOnBatchComplete && window.__jaidiOnBatchComplete('delete', false, "Could not delete song.");");
+                            evalJs("window.__jaidiOnBatchComplete && window.__jaidiOnBatchComplete('delete', false, \"Could not delete song.\");");
                         }
                     });
                 } else {
                     showNativeToast("Could not delete file from storage.");
-                    evalJs("window.__jaidiOnBatchComplete && window.__jaidiOnBatchComplete('delete', false, "Could not delete file from storage.");");
+                    evalJs("window.__jaidiOnBatchComplete && window.__jaidiOnBatchComplete('delete', false, \"Could not delete file from storage.\");");
                 }
             });
         }
